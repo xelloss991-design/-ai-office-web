@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F1">
-<title>AI 비서실 · 피클 + 메타 뮤즈</title>
+<title>AI 비서실 · 메타 뮤즈 + 피클 + 키링</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,10 +18,10 @@
       <span class="brand-mark" aria-hidden="true">🤖</span>
       <div>
         <h1>AI 비서실</h1>
-        <p class="brand-sub">피클 + 메타 뮤즈</p>
+        <p class="brand-sub">메타 뮤즈 · 피클AI · 키링AI</p>
       </div>
     </div>
-    <p class="login-copy">Google 계정으로 로그인하면<br>두 AI의 회의방에 들어갈 수 있어요.</p>
+    <p class="login-copy">Google 계정으로 로그인하면<br>세 AI의 회의방에 들어갈 수 있어요.</p>
     <div id="google-button" class="google-button"></div>
     <p id="login-error" class="login-error" role="alert" hidden></p>
     <p id="config-warning" class="config-warning" hidden>
@@ -60,6 +60,7 @@
       <div class="segmented" id="target-select" role="radiogroup" aria-label="지시 대상">
         <button class="segment is-active" data-target="muse" role="radio" aria-checked="true" type="button">메타 뮤즈</button>
         <button class="segment" data-target="pickle" role="radio" aria-checked="false" type="button">피클AI</button>
+        <button class="segment" data-target="keyring" role="radio" aria-checked="false" type="button">키링AI 🐰</button>
       </div>
 
       <form id="office-form" class="composer">
@@ -90,6 +91,13 @@
         </div>
       </div>
 
+      <div class="filter-row" id="feed-filter" role="radiogroup" aria-label="말풍선 필터">
+        <button class="filter-chip is-active" data-filter="all" role="radio" aria-checked="true" type="button">전체</button>
+        <button class="filter-chip" data-filter="agent-room" role="radio" aria-checked="false" type="button"><span class="dot dot--muse" aria-hidden="true"></span>메타 뮤즈</button>
+        <button class="filter-chip" data-filter="pickle" role="radio" aria-checked="false" type="button"><span class="dot dot--pickle" aria-hidden="true"></span>피클AI</button>
+        <button class="filter-chip" data-filter="keyring" role="radio" aria-checked="false" type="button"><span class="dot dot--keyring" aria-hidden="true"></span>키링AI</button>
+      </div>
+
       <div id="room-feed" class="feed" aria-live="polite">
         <p class="empty">아직 대화가 없어요.<br>아래에서 1회 질문을 보내거나 자동 회의를 시작해 보세요.</p>
       </div>
@@ -99,11 +107,30 @@
           <button class="mode is-active" data-mode="single" role="tab" aria-selected="true" type="button">💬 1회 질문</button>
           <button class="mode" data-mode="meeting" role="tab" aria-selected="false" type="button">🤝 자동 회의</button>
         </div>
-        <div id="turn-pills" class="turn-pills" role="radiogroup" aria-label="회의 턴 수" hidden>
+
+        <!-- 1회 질문 대상 -->
+        <div id="audience-row" class="choice-row" role="radiogroup" aria-label="질문 대상">
+          <button class="choice" data-audience="muse" role="radio" aria-checked="false" type="button">메타 뮤즈</button>
+          <button class="choice is-active" data-audience="pickle" role="radio" aria-checked="true" type="button">피클AI</button>
+          <button class="choice" data-audience="keyring" role="radio" aria-checked="false" type="button">키링AI 🐰</button>
+        </div>
+
+        <!-- 자동 회의 구성 -->
+        <div id="party-row" class="choice-row" role="radiogroup" aria-label="회의 구성" hidden>
+          <button class="choice is-active" data-party="two" role="radio" aria-checked="true" type="button">2인 · 메타 뮤즈+피클</button>
+          <button class="choice" data-party="three" role="radio" aria-checked="false" type="button">3인 합동 🐰</button>
+        </div>
+
+        <div id="turn-pills-two" class="turn-pills" role="radiogroup" aria-label="회의 턴 수" hidden>
           <button class="pill is-active" data-turns="4" role="radio" aria-checked="true" type="button">4턴</button>
           <button class="pill" data-turns="6" role="radio" aria-checked="false" type="button">6턴</button>
           <button class="pill" data-turns="8" role="radio" aria-checked="false" type="button">8턴</button>
         </div>
+        <div id="turn-pills-three" class="turn-pills" role="radiogroup" aria-label="3인 회의 턴 수" hidden>
+          <button class="pill is-active" data-turns="6" role="radio" aria-checked="true" type="button">6턴 · 각 2발언</button>
+          <button class="pill" data-turns="9" role="radio" aria-checked="false" type="button">9턴 · 각 3발언</button>
+        </div>
+
         <form id="room-form" class="composer room-composer">
           <label class="sr-only" for="room-input">메시지</label>
           <textarea id="room-input" rows="2" maxlength="4000" placeholder="피클AI에게 물어보기"></textarea>
